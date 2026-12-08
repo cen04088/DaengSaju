@@ -37,9 +37,9 @@ if not SECRET_KEY:
 
 ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '*').split(',')
 
-# CSRF Trusted Origins for Railway
+# CSRF Trusted Origins
 CSRF_TRUSTED_ORIGINS = [
-    'https://*.up.railway.app',
+    'https://*.vercel.app',
     'https://daengsaju.apps.tossmini.com',
     'https://daengsaju.private-apps.tossmini.com',
 ]
@@ -56,7 +56,7 @@ CORS_ALLOWED_ORIGINS = [
 CORS_ALLOWED_ORIGIN_REGEXES = [
     r'^http://(localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)(:\d+)?$',
 ]
-# 비상용 스위치: 연결 문제가 생기면 Railway 환경변수 CORS_ALLOW_ALL_ORIGINS=True 로 임시 전체 허용
+# 비상용 스위치: 연결 문제가 생기면 Vercel 환경변수 CORS_ALLOW_ALL_ORIGINS=True 로 임시 전체 허용
 CORS_ALLOW_ALL_ORIGINS = os.getenv('CORS_ALLOW_ALL_ORIGINS', 'False') == 'True'
 CORS_ALLOW_CREDENTIALS = False  # 쿠키를 쓰지 않음 (사용자 식별은 X-Toss-User-Key 헤더)
 
@@ -170,7 +170,10 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-os.makedirs(STATIC_ROOT, exist_ok=True)
+try:
+    os.makedirs(STATIC_ROOT, exist_ok=True)
+except OSError:
+    pass  # Vercel 실행 환경은 읽기 전용. staticfiles는 빌드 단계에서 이미 만들어진다.
 
 # WhiteNoise settings for static file compression and caching
 STORAGES = {

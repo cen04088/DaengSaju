@@ -51,7 +51,7 @@
 | 사주 계산 | `sajupy` (만세력·음력 변환), 커스텀 오행·십성·일주·띠 로직 |
 | AI | Google Gemini (`gemini-2.5-flash`) — 콘텐츠 사전 생성용 |
 | 프론트엔드 | 앱인토스 Granite(Vite) + Vanilla JS, SVG 레이더 차트, canvas-confetti(지연 로딩) |
-| 배포 | Railway (Nixpacks + Gunicorn, Whitenoise), 앱인토스 콘솔(`ait deploy`) |
+| 배포 | Vercel (Django 서버리스, Whitenoise) + Neon Postgres, 앱인토스 콘솔(`ait deploy`) |
 | 플랫폼 | 앱인토스(App in Toss) 미니앱 |
 
 ---
@@ -166,6 +166,8 @@ npx vite --port 5181
 
 ## ☁️ 배포
 
-- **API:** Railway (Nixpacks 빌드 → `migrate` → `collectstatic` → `gunicorn`)
+- **API:** Vercel 프로젝트 `daengsaju-api` (https://daengsaju-api.vercel.app, 리전 sin1). 빌드 단계에서 `migrate` → `refresh_compatibility_copy` → `normalize_copy_tone` → `collectstatic` (`vercel.json`)
+- **DB:** Neon Postgres (프로젝트 `daengsaju`, 싱가포르)
+- **광고:** 2026-12-08 토스 배너 광고 제거 (Vercel 무료 플랜은 비상업용만 허용)
 - **화면:** `frontend/`에서 `npm run build && npm run deploy` (앱인토스 콘솔 API 키 필요)
 - **서비스 채널:** 앱인토스(App in Toss) 미니앱 "댕사주"

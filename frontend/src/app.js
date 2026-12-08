@@ -4,19 +4,14 @@ import {
   getTossShareLink,
   saveBase64Data,
   share,
-  TossAds,
 } from '@apps-in-toss/web-framework';
 import { DOG_BREEDS, dogBreedImage } from './dog-breeds.js';
 
 // 로컬 개발 시 VITE_API_BASE_URL 로 로컬 백엔드를 가리킬 수 있음
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://web-production-285b5.up.railway.app').replace(/\/+$/, '');
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'https://daengsaju-api.vercel.app').replace(/\/+$/, '');
 const APP_SCHEME = 'intoss://daengsaju';
 const USER_KEY_TIMEOUT_MS = 4000;
 const DEV_USER_KEY_STORAGE = 'daengsaju_dev_user_key';
-// 테스트 광고 ID는 로컬 개발 서버에서만. 앱인토스 검수도 QR 테스트와 같은 도메인에서 열리므로
-// 배포 번들에는 항상 실제 광고가 나와야 함(테스트 광고는 반려 사유). 테스트 광고 번들이 필요하면 VITE_USE_TEST_ADS=true 로 빌드
-const USE_TEST_ADS = import.meta.env.DEV || import.meta.env.VITE_USE_TEST_ADS === 'true';
-const BANNER_AD_ID = USE_TEST_ADS ? 'ait-ad-test-banner-id' : 'ait.v2.live.82786c3925d743b3';
 const DEFAULT_ERROR_MESSAGE = '잠시 후 다시 시도해 주세요.';
 
 const ELEMENTS = {
@@ -419,10 +414,8 @@ function init() {
     Object.values(screens).forEach((screen) => screen.classList.toggle('active', screen === screenElement));
     if (screenElement === screens.main) {
       renderTodayBadge();
-      mountTossBanner();
     } else {
       setDogDeleteMode(false);
-      unmountTossBanner();
     }
   }
 
@@ -450,57 +443,6 @@ function init() {
   function setDogNameDisplays(name) {
     document.querySelectorAll('.dog-name-display').forEach((el) => {
       el.textContent = name;
-    });
-  }
-
-  // ─── 토스 배너 광고 ───
-  let isTossAdsReady = false;
-  let tossBannerInstance = null;
-
-  function mountTossBanner() {
-    if (!isTossAdsReady) return;
-    const adContainer = $('toss-ad-container');
-    if (!adContainer) return;
-
-    if (tossBannerInstance) {
-      tossBannerInstance.destroy();
-      tossBannerInstance = null;
-    }
-    tossBannerInstance = TossAds.attachBanner(BANNER_AD_ID, adContainer, {
-      variant: 'card',
-      theme: 'light',
-      callbacks: {
-        onAdFailedToRender: (p) => console.error('[Banner] failed', p),
-        onNoFill: (p) => console.warn('[Banner] no fill', p),
-      },
-    });
-  }
-
-  function unmountTossBanner() {
-    if (tossBannerInstance) {
-      tossBannerInstance.destroy();
-      tossBannerInstance = null;
-    }
-  }
-
-  let bannerSupported = false;
-  try {
-    bannerSupported = TossAds && typeof TossAds.initialize === 'function'
-      ? (typeof TossAds.initialize.isSupported === 'function' ? TossAds.initialize.isSupported() : true)
-      : false;
-  } catch (error) {
-    console.warn('[TossAds] isSupported check failed', error);
-  }
-
-  if (bannerSupported) {
-    TossAds.initialize({
-      callbacks: {
-        onInitialized: () => {
-          isTossAdsReady = true;
-          if (screens.main.classList.contains('active')) mountTossBanner();
-        },
-        onInitializationFailed: (err) => console.error('[TossAds] init failed', err),
-      },
     });
   }
 

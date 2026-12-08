@@ -229,15 +229,6 @@ body {
   flex-direction: column;
   padding-bottom: calc(16px + env(safe-area-inset-bottom));
 }
-/* 배너 컨테이너는 화면 너비와 같아야 함(앱인토스 WebView 배너 가이드) → 본문 좌우 여백 24px만큼 넓힘.
-   광고 모양(좌우 여백·모서리)은 직접 자르지 않고 SDK의 card 변형이 그림 */
-.toss-ad-container {
-  width: calc(100% + 48px);
-  height: 96px;
-  flex-shrink: 0;
-  margin: 24px -24px 0;
-}
-
 .text-center {
   text-align: center;
 }
@@ -1444,10 +1435,6 @@ input[type="time"]:focus {
 .fortune-footer button:active,
 .input-back:active {
   opacity: 0.65;
-}
-
-#toss-ad-container:empty {
-  display: none;
 }
 
 #input-screen .main-title {
