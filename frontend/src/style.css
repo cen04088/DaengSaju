@@ -1929,6 +1929,21 @@ input[type="time"]:focus {
   background: linear-gradient(transparent, var(--fortune-page) 36%);
 }
 
+/* 결과 화면: 공유 버튼이 스크롤 영역 위에 떠서 카드 아래쪽을 가리지 않도록
+   버튼을 화면 흐름 안(스크롤 영역 아래)에 두고, 스크롤 영역 아래 여백은 줄임 */
+#result-screen .fab-wrapper {
+  position: static;
+  flex-shrink: 0;
+  padding-top: 12px;
+  background: var(--fortune-page, var(--color-bg));
+  border-top: 1px solid var(--fortune-line, var(--color-border));
+}
+
+#result-screen .result-scroll,
+#result-screen.fortune-result.daily-view .result-scroll {
+  padding-bottom: 24px;
+}
+
 .lifetime-status {
   margin: 20px 0;
   text-align: center;
